@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS3 TP — Solutions Complètes</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Karla:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════
+       ROOT TOKENS
+    ═══════════════════════════════════════ */
+    :root {
+      --ink:       #1a1714;
+      --ink2:      #3d3830;
+      --ink3:      #6b6159;
+      --paper:     #f5f1eb;
+      --paper2:    #ede8e0;
+      --paper3:    #e3ddd3;
+      --gold:      #c8922a;
+      --gold-l:    #e8b84b;
+      --rust:      #b84a2e;
+      --teal:      #267a72;
+      --violet:    #5a4a7a;
+      --rule:      rgba(26,23,20,.12);
+      --radius:    4px;
+      --mono: 'DM Mono', monospace;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'Karla', sans-serif;
+    }
+
+    /* ═══════════════════════════════════════
+       RESET + BASE
+    ═══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+      counter-reset: exercise;
+    }
+
+    /* ═══════════════════════════════════════
+       COVER HEADER
+    ═══════════════════════════════════════ */
+    .cover {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 72px 60px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.04) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.04) 40px);
+    }
+    .cover-inner { position: relative; max-width: 860px; margin: 0 auto; }
+    .cover-tag {
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold-l);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .cover h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--paper);
+      margin-bottom: 20px;
+    }
+    .cover h1 em {
+      font-style: italic;
+      color: var(--gold-l);
+    }
+    .cover-meta {
+      font-size: .85rem;
+      color: rgba(245,241,235,.55);
+      font-family: var(--mono);
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 18px;
+      margin-top: 28px;
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .cover-meta span::before { content: '— '; color: var(--gold); }
+
+    /* ═══════════════════════════════════════
+       LAYOUT
+    ═══════════════════════════════════════ */
+    .page { max-width: 860px; margin: 0 auto; padding: 60px 40px; }
+
+    /* ═══════════════════════════════════════
+       EXERCISE BLOCKS
+    ═══════════════════════════════════════ */
+    .exercise {
+      counter-increment: exercise;
+      margin-bottom: 80px;
+      border-left: 3px solid var(--gold);
+      padding-left: 32px;
+    }
+    .exercise-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .exercise-num {
+      font-family: var(--mono);
+      font-size: .65rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(200,146,42,.08);
+      border: 1px solid rgba(200,146,42,.3);
+      padding: 4px 10px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .exercise-title {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .exercise-desc {
+      font-size: .95rem;
+      color: var(--ink3);
+      margin-bottom: 28px;
+      max-width: 640px;
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION / QUESTION
+    ═══════════════════════════════════════ */
+    .section {
+      margin-bottom: 40px;
+    }
+    .section-title {
+      font-family: var(--mono);
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink2);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ═══════════════════════════════════════
+       QUESTION / ANSWER PAIRS
+    ═══════════════════════════════════════ */
+    .qa { margin-bottom: 20px; }
+    .q {
+      font-size: .9rem;
+      color: var(--ink3);
+      font-style: italic;
+      margin-bottom: 6px;
+      padding-left: 12px;
+      border-left: 2px solid var(--paper3);
+    }
+    .a {
+      font-size: .9rem;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .a strong { color: var(--rust); font-weight: 700; }
+
+    /* ═══════════════════════════════════════
+       CODE BLOCKS
+    ═══════════════════════════════════════ */
+    .code-block {
+      background: #1a1714;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 16px 0;
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+    .code-block-lang {
+      font-family: var(--mono);
+      font-size: .6rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.06);
+      color: rgba(245,241,235,.4);
+      padding: 6px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .code-block pre {
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 0;
+    }
+    .code-block code {
+      font-family: var(--mono);
+      color: #d8cfbf;
+      display: block;
+      white-space: pre;
+    }
+    /* Syntax highlight tokens */
+    .kw  { color: #e8b84b; }   /* keywords: color, display, etc. */
+    .val { color: #8ec9a8; }   /* values: flex, center, etc. */
+    .sel { color: #c48cd4; }   /* selectors */
+    .prop{ color: #80b8d4; }   /* property names */
+    .cmt { color: #6b6159; font-style: italic; }
+    .str { color: #e8a87a; }   /* strings */
+    .num { color: #c8d48c; }   /* numbers */
+    .at  { color: #d4a8c4; }   /* at-rules */
+
+    /* ═══════════════════════════════════════
+       SPECIFICITY TABLE
+    ═══════════════════════════════════════ */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .85rem;
+      margin: 16px 0;
+    }
+    .spec-table th {
+      font-family: var(--mono);
+      font-size: .65rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-align: left;
+      color: var(--ink3);
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .spec-table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: middle;
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-tag {
+      font-family: var(--mono);
+      font-size: .8rem;
+      padding: 3px 8px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .spec-e { background: rgba(26,23,20,.06); color: var(--ink2); }
+    .spec-c { background: rgba(38,122,114,.08); color: var(--teal); }
+    .spec-i { background: rgba(184,74,46,.08); color: var(--rust); }
+    .spec-bar {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--paper3);
+      overflow: hidden;
+      width: 120px;
+    }
+    .spec-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--gold);
+    }
+    .rank-badge {
+      font-family: var(--mono);
+      font-size: .65rem;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    /* ═══════════════════════════════════════
+       BOX MODEL VISUAL
+    ═══════════════════════════════════════ */
+    .box-model-visual {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .bm-card {
+      flex: 1;
+      min-width: 200px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--paper2);
+    }
+    .bm-title {
+      font-family: var(--mono);
+      font-size: .65rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 12px;
+    }
+    .bm-margin  { background: rgba(200,146,42,.12); border: 1.5px dashed rgba(200,146,42,.5); padding: 10px; border-radius: 3px; }
+    .bm-border  { background: rgba(184,74,46,.12); border: 1.5px solid rgba(184,74,46,.5); padding: 10px; border-radius: 2px; }
+    .bm-padding { background: rgba(38,122,114,.12); border: 1.5px solid rgba(38,122,114,.4); padding: 10px; border-radius: 2px; }
+    .bm-content { background: rgba(90,74,122,.12); border: 1.5px solid rgba(90,74,122,.4); text-align: center; padding: 8px 0; border-radius: 2px; }
+    .bm-label   { font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; display: block; }
+    .bm-value   { font-size: .8rem; color: var(--ink); font-weight: 700; }
+    .bm-total {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--ink2);
+    }
+    .bm-total strong { color: var(--rust); }
+
+    /* ═══════════════════════════════════════
+       LIVE DEMO PANELS
+    ═══════════════════════════════════════ */
+    .demo-frame {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: white;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .demo-label {
+      font-family: var(--mono);
+      font-size: .6rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      background: var(--paper2);
+      padding: 7px 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .demo-body { padding: 20px; }
+
+    /* ─── Navbar Demo ─── */
+    .demo-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .75rem 1.2rem;
+      background: #1a1714;
+      color: #f5f1eb;
+      border-radius: 3px;
+    }
+    .demo-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--gold-l);
+    }
+    .demo-nav-links {
+      display: flex;
+      list-style: none;
+      gap: 18px;
+    }
+    .demo-nav-links a {
+      color: rgba(245,241,235,.7);
+      text-decoration: none;
+      font-size: .85rem;
+      font-family: var(--mono);
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+    .demo-nav-links a:hover { color: var(--gold-l); }
+    .demo-nav-links a.active-link { color: var(--gold-l); }
+
+    /* ─── Cards Demo ─── */
+    .demo-cards {
+      display: flex;
+      gap: 14px;
+    }
+    .demo-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 16px;
+      background: var(--paper);
+    }
+    .demo-card h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .demo-card p { flex: 1; font-size: .8rem; color: var(--ink3); line-height: 1.5; }
+    .demo-card-link {
+      display: block;
+      margin-top: 12px;
+      text-align: center;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 7px 0;
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: .78rem;
+      font-family: var(--mono);
+      letter-spacing: .05em;
+      transition: background .2s;
+    }
+    .demo-card-link:hover { background: var(--gold); color: var(--ink); }
+
+    /* ─── Grid Demo ─── */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+    .demo-grid-card {
+      background: var(--paper2);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 20px 12px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--ink3);
+    }
+
+    /* ─── Grid Areas Demo ─── */
+    .demo-page-layout {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      min-height: 200px;
+      gap: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+    }
+    .demo-header  { grid-area: header;  background: var(--ink); color: var(--paper); padding: .6rem 1rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .05em; }
+    .demo-sidebar { grid-area: sidebar; background: var(--paper3); padding: .8rem; font-size: .75rem; color: var(--ink3); }
+    .demo-main    { grid-area: main;    padding: .8rem 1rem; font-size: .8rem; color: var(--ink); line-height: 1.6; }
+    .demo-footer  { grid-area: footer;  background: var(--ink2); color: rgba(245,241,235,.7); padding: .5rem 1rem; font-family: var(--mono); font-size: .68rem; letter-spacing: .05em; }
+
+    /* ─── Button Demo ─── */
+    .demo-btn-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .demo-btn {
+      background: var(--teal);
+      color: white;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: .8rem;
+      letter-spacing: .05em;
+      cursor: pointer;
+      transition: background-color .25s ease, transform .18s ease, box-shadow .25s ease;
+    }
+    .demo-btn:hover { background: #1a5c56; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(38,122,114,.3); }
+    .demo-btn:active { transform: translateY(0); box-shadow: none; }
+
+    .demo-btn-rust {
+      background: transparent;
+      color: var(--rust);
+      border: 1.5px solid var(--rust);
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: .8rem;
+      cursor: pointer;
+      transition: background .25s, color .25s, transform .18s, box-shadow .25s;
+    }
+    .demo-btn-rust:hover { background: var(--rust); color: white; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(184,74,46,.3); }
+    .demo-btn-rust:active { transform: translateY(0); box-shadow: none; }
+
+    /* ─── Spinner Demo ─── */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .demo-spinner-wrap { display: flex; align-items: center; gap: 20px; }
+    .demo-spinner {
+      width: 36px; height: 36px;
+      border: 3.5px solid var(--paper3);
+      border-top: 3.5px solid var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    .demo-spinner-sm {
+      width: 20px; height: 20px;
+      border-width: 2.5px;
+      border-color: var(--paper3);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    .demo-spinner-sm, .demo-spinner { flex-shrink: 0; }
+
+    /* ─── Themes Demo ─── */
+    [data-theme="dark"] .theme-demo-card {
+      --card-bg: #2a2620;
+      --card-text: #d8cfbf;
+      --card-border: #3d3830;
+      --btn-bg: #4da3ff;
+    }
+    [data-theme="light"] .theme-demo-card,
+    .theme-demo-card {
+      --card-bg: #ffffff;
+      --card-text: #1a1714;
+      --card-border: #dee2e6;
+      --btn-bg: #267a72;
+    }
+    .theme-demo-card {
+      background: var(--card-bg);
+      color: var(--card-text);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 16px 20px;
+      transition: background .3s, color .3s;
+    }
+    .theme-demo-btn {
+      background: var(--btn-bg);
+      color: white;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: .72rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .theme-switcher {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .theme-btn-toggle {
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .06em;
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+      padding: 5px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    /* ─── Responsive Demo ─── */
+    .responsive-demo { font-size: .8rem; color: var(--ink3); margin: 4px 0; }
+
+    /* ═══════════════════════════════════════
+       QUIZ SECTION
+    ═══════════════════════════════════════ */
+    .quiz-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr 1fr;
+      margin: 16px 0;
+    }
+    @media (max-width: 640px) { .quiz-grid { grid-template-columns: 1fr; } }
+    .quiz-card {
+      background: var(--paper2);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .quiz-q {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 6px; }
+    .quiz-opt {
+      font-size: .8rem;
+      color: var(--ink3);
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 10px;
+      border-radius: 3px;
+      transition: background .15s;
+    }
+    .quiz-opt.correct {
+      background: rgba(38,122,114,.1);
+      color: var(--teal);
+      font-weight: 700;
+    }
+    .quiz-opt.correct::before { content: '✓ '; font-weight: 900; }
+    .quiz-opt.wrong {
+      color: rgba(26,23,20,.3);
+      text-decoration: line-through;
+    }
+    .quiz-explanation {
+      margin-top: 10px;
+      font-size: .75rem;
+      font-style: italic;
+      color: var(--ink3);
+      border-top: 1px solid var(--rule);
+      padding-top: 8px;
+    }
+
+    /* ═══════════════════════════════════════
+       CALLOUT
+    ═══════════════════════════════════════ */
+    .callout {
+      background: rgba(200,146,42,.07);
+      border-left: 3px solid var(--gold);
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: .85rem;
+      color: var(--ink2);
+    }
+    .callout strong { color: var(--gold); }
+
+    /* ═══════════════════════════════════════
+       DIVIDER
+    ═══════════════════════════════════════ */
+    hr.rule {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 48px 0;
+    }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    .page-footer {
+      background: var(--ink);
+      color: rgba(245,241,235,.45);
+      padding: 28px 60px;
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .06em;
+      text-align: center;
+    }
+    .page-footer span { color: var(--gold); }
+
+    /* ═══════════════════════════════════════
+       INLINE CODE
+    ═══════════════════════════════════════ */
+    ic {
+      font-family: var(--mono);
+      font-size: .82em;
+      background: rgba(26,23,20,.07);
+      padding: 1px 5px;
+      border-radius: 2px;
+      color: var(--rust);
+    }
+
+    /* Fade-in on scroll */
+    .exercise { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+    .exercise.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ COVER ══════════════════════ -->
+<header class="cover">
+  <div class="cover-inner">
+    <span class="cover-tag">Technologies &amp; Développement Web — ENSET Mohammedia</span>
+    <h1>Chapitre 4 : CSS3<br><em>Solutions des Travaux Pratiques</em></h1>
+    <div class="cover-meta">
+      <span>8 exercices résolus</span>
+      <span>Durée estimée : 3h</span>
+      <span>Auteur : Abdelaziz DAAIF</span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- ══════════════════════════════════════════════
+       EXERCICE 1 — SÉLECTEURS ET SPÉCIFICITÉ
+  ═══════════════════════════════════════════════ -->
+  <section class="exercise" id="ex1">
+    <div class="exercise-header">
+      <span class="exercise-num">Exercice 01</span>
+      <h2 class="exercise-title">Sélecteurs &amp; Spécificité</h2>
+    </div>
+    <p class="exercise-desc">Comprendre comment cibler les éléments HTML et calculer le poids des règles CSS.</p>
+
+    <div class="section">
+      <div class="section-title">1.1 — Sélecteurs CSS</div>
+      <div class="code-block"><div class="code-block-lang">CSS — réponses</div><pre><code><span class="cmt">/* 1. Tous les liens dans la navigation */</span>
+<span class="sel">.main-nav a</span> { }
+
+<span class="cmt">/* 2. Uniquement le lien actif */</span>
+<span class="sel">.main-nav .active</span> { }
+
+<span class="cmt">/* 3. Article avec la classe featured */</span>
+<span class="sel">.post.featured</span> { }
+
+<span class="cmt">/* 4. Premier paragraphe de chaque article */</span>
+<span class="sel">.post p:first-of-type</span> { }
+
+<span class="cmt">/* 5. Éléments &lt;li&gt; pairs */</span>
+<span class="sel">.main-nav li:nth-child(even)</span> { }</code></pre></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">1.2 — Calcul de spécificité</div>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Sélecteur</th>
+            <th>IDs</th>
+            <th>Classes</th>
+            <th>Éléments</th>
+            <th>Score</th>
+            <th>Force</th>
+            <th>Rang</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="spec-tag spec-e">p</span></td>
+            <td>0</td><td>0</td><td>1</td>
+            <td><ic>0-0-1</ic></td>
+            <td><div class="spec-bar"><div class="spec-fill" style="width:5%"></div></div></td>
+            <td><span class="rank-badge">1</span></td>
+          </tr>
+          <tr>
+            <td><span class="spec-tag spec-c">.text</span></td>
+            <td>0</td><td>1</td><td>0</td>
+            <td><ic>0-1-0</ic></td>
+            <td><div class="spec-bar"><div class="spec-fill" style="width:20%"></div></div></td>
+            <td><span class="rank-badge">2</span></td>
+          </tr>
+          <tr>
+            <td><span class="spec-tag spec-c">p.text</span></td>
+            <td>0</td><td>1</td><td>1</td>
+            <td><ic>0-1-1</ic></td>
+            <td><div class="spec-bar"><div class="spec-fill" style="width:32%"></div></div></td>
+            <td><span class="rank-badge">3</span></td>
+          </tr>
+          <tr>
+            <td><span class="spec-tag spec-i">#main</span></td>
+            <td>1</td><td>0</td><td>0</td>
+            <td><ic>1-0-0</ic></td>
+            <td><div class="spec-bar"><div class="spec-fill" style="width:70%"></div></div></td>
+            <td><span class="rank-badge">4</span></td>
+          </tr>
+          <tr>
+            <td><span class="spec-tag spec-i">#main .text p</span></td>
+            <td>1</td><td>1</td><td>1</td>
+            <td><ic>1-1-1</ic></td>
+            <td><div class="spec-bar"><div class="spec-fill" style="width:100%"></div></div></td>
+            <td><span class="rank-badge">5</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="qa">
+        <div class="q">Si deux règles ont la même spécificité, laquelle gagne ?</div>
+        <div class="a">La <strong>dernière déclarée dans le code source</strong> l'emporte — c'est la règle de la cascade.</div>
+      </div>
+      <div class="qa">
+        <div class="q">Pourquoi faut-il éviter <ic>!important</ic> ?</div>
+        <div class="a"><ic>!important</ic> brise la cascade naturelle, rend le code imprévisible et difficile à maintenir. Il ne peut être surpassé que par un autre <ic>!important</ic> avec une spécificité plus haute — créant une course aux armements.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ══════════════════════════════════════════════
+       EXERCICE 2 — BOX MODEL
+  ═══════════════════════════════════════════════ -->
+  <section class="exercise" id="ex2">
+    <div class="exercise-header">
+      <span class="exercise-num">Exercice 02</span>
+      <h2 class="exercise-title">Box Model</h2>
+    </div>
+    <p class="exercise-desc">Visualiser comment width, padding, border et margin interagissent selon le mode de calcul.</p>
+
+    <div class="section">
+      <div class="section-title">2.1 — Calcul des largeurs</div>
+
+      <div class="box-model-visual">
+        <!-- content-box -->
+        <div class="bm-card">
+          <div class="bm-title">content-box (défaut)</div>
+          <div class="bm-margin">
+            <span class="bm-label">margin 15px</span>
+            <div class="bm-border">
+              <span class="bm-label">border 5px</span>
+              <div class="bm-padding">
+                <span class="bm-label">padding 20px</span>
+                <div class="bm-content">
+                  <span class="bm-label">content</span>
+                  <span class="bm-value">300px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bm-total">Largeur visible = 5 + 20 + <strong>300</strong> + 20 + 5 = <strong>350px</strong></div>
+        </div>
+        <!-- border-box -->
+        <div class="bm-card">
+          <div class="bm-title">border-box</div>
+          <div class="bm-margin">
+            <span class="bm-label">margin 15px</span>
+            <div class="bm-border">
+              <span class="bm-label">border 5px (inclus)</span>
+              <div class="bm-padding">
+                <span class="bm-label">padding 20px (inclus)</span>
+                <div class="bm-content">
+                  <span class="bm-label">content réduit</span>
+                  <span class="bm-value">250px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bm-total">Largeur visible = <strong>300px</strong> (tout inclus)</div>
+        </div>
+      </div>
+
+      <div class="code-block"><div class="code-block-lang">CSS — reset universel recommandé</div><pre><code><span class="sel">*, *::before, *::after</span> {
+  <span class="prop">box-sizing</span>: <span class="val">border-box</span>;
+}</code></pre></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2.2 — Centrage</div>
+      <div class="code-block"><div class="code-block-lang">CSS</div><pre><code><span class="cmt">/* ① Centrage horizontal uniquement */</span>
+<span class="sel">.centered</span> {
+  <span class="prop">width</span>: <span class="num">600px</span>;
+  <span class="prop">margin</span>: <span class="num">0</span> <span class="val">auto</span>;
+}
+
+<span class="cmt">/* ② Centrage horizontal + vertical (Flexbox) */</span>
+<span class="sel">body</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">justify-content</span>: <span class="val">center</span>;
+  <span class="prop">align-items</span>: <span class="val">center</span>;
+  <span class="prop">min-height</span>: <span class="num">100vh</span>;
+}
+
+<span class="cmt">/* ③ Centrage avec position absolute */</span>
+<span class="sel">.centered</span> {
+  <span class="prop">position</span>: <span class="val">absolute</span>;
+  <span class="prop">top</span>: <span class="num">50%</span>;
+  <span class="prop">left</span>: <span class="num">50%</span>;
+  <span class="prop">transform</span>: <span class="val">translate(-50%, -50%)</span>;
+}</code></pre></div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ══════════════════════════════════════════════
+       EXERCICE 3 — FLEXBOX
+  ═══════════════════════════════════════════════ -->
+  <section class="exercise" id="ex3">
+    <div class="exercise-header">
+      <span class="exercise-num">Exercice 03</span>
+      <h2 class="exercise-title">Flexbox</h2>
+    </div>
+    <p class="exercise-desc">Créer des mises en page flexibles — barre de navigation et cartes à hauteur égale.</p>
+
+    <div class="section">
+      <div class="section-title">3.1 — Barre de navigation</div>
+      <div class="demo-frame">
+        <div class="demo-label">Rendu live</div>
+        <div class="demo-body">
+          <nav class="demo-navbar">
+            <div class="demo-logo">MonSite</div>
+            <ul class="demo-nav-links">
+              <li><a href="#" class="active-link">Accueil</a></li>
+              <li><a href="#">Services</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="code-block"><div class="code-block-lang">CSS</div><pre><code><span class="sel">.navbar</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">justify-content</span>: <span class="val">space-between</span>; <span class="cmt">/* logo gauche, liens droite */</span>
+  <span class="prop">align-items</span>: <span class="val">center</span>;
+  <span class="prop">padding</span>: <span class="num">1rem 2rem</span>;
+  <span class="prop">background</span>: <span class="str">#333</span>;
+  <span class="prop">color</span>: <span class="val">white</span>;
+}
+
+<span class="sel">.nav-links</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">list-style</span>: <span class="val">none</span>;
+  <span class="prop">gap</span>: <span class="num">20px</span>;
+  <span class="prop">margin</span>: <span class="num">0</span>;
+  <span class="prop">padding</span>: <span class="num">0</span>;
+}
+
+<span class="sel">.nav-links a</span> { <span class="prop">color</span>: <span class="val">white</span>; <span class="prop">text-decoration</span>: <span class="val">none</span>; }
+<span class="sel">.nav-links a:hover</span> { <span class="prop">color</span>: <span class="str">#007bff</span>; }</code></pre></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3.2 — Cartes de même hauteur (footer ancré)</div>
+      <div class="demo-frame">
+        <div class="demo-label">Rendu live — noter l'alignement des boutons malgré les contenus différents</div>
+        <div class="demo-body">
+          <div class="demo-cards">
+            <div class="demo-card">
+              <h3>Carte 1</h3>
+              <p>Contenu court.</p>
+              <a href="#" class="demo-card-link">En savoir plus</a>
+            </div>
+            <div class="demo-card">
+              <h3>Carte 2</h3>
+              <p>Contenu beaucoup plus long pour tester l'alignement vertical des boutons dans les cartes Flexbox.</p>
+              <a href="#" class="demo-card-link">En savoir plus</a>
+            </div>
+            <div class="demo-card">
+              <h3>Carte 3</h3>
+              <p>Contenu moyen pour la démonstration.</p>
+              <a href="#" class="demo-card-link">En savoir plus</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="code-block"><div class="code-block-lang">CSS — clé : flex:1 sur le paragraphe</div><pre><code><span class="sel">.cards</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">gap</span>: <span class="num">20px</span>; }
+
+<span class="sel">.card</span> {
+  <span class="prop">flex</span>: <span class="num">1</span>;
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">flex-direction</span>: <span class="val">column</span>; <span class="cmt">/* colonne pour pouvoir pousser le bouton */</span>
+  <span class="prop">border</span>: <span class="num">1px</span> <span class="val">solid</span> <span class="str">#ddd</span>;
+  <span class="prop">border-radius</span>: <span class="num">8px</span>;
+  <span class="prop">padding</span>: <span class="num">20px</span>;
+}
+
+<span class="sel">.card p</span> {
+  <span class="prop">flex</span>: <span class="num">1</span>; <span class="cmt">/* absorbe l'espace restant → bouton toujours en bas */</span>
+}
+
+<span class="sel">.card-link</span> {
+  <span class="prop">margin-top</span>: <span class="val">auto</span>;
+  <span class="prop">text-align</span>: <span class="val">center</span>;
+  <span class="prop">padding</span>: <span class="num">8px 16px</span>;
+  <span class="prop">background</span>: <span class="str">#007bff</span>;
+  <span class="prop">color</span>: <span class="val">white</span>;
+  <span class="prop">text-decoration</span>: <span class="val">none</span>;
+  <span class="prop">border-radius</span>: <span class="num">4px</span>;
+}</code></pre></div>
+      <div class="callout"><strong>Astuce :</strong> Le duo <ic>flex:1</ic> sur <ic>p</ic> + <ic>margin-top:auto</ic> sur le bouton est le pattern classique pour ancrer un footer à l'intérieur d'une carte Flexbox.</div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ══════════════════════════════════════════════
+       EXERCICE 4 — CSS GRID
+  ═══════════════════════════════════════════════ -->
+  <section class="exercise" id="ex4">
+    <div class="exercise-header">
+      <span class="exercise-num">Exercice 04</span>
+      <h2 class="exercise-title">CSS Grid</h2>
+    </div>
+    <p class="exercise-desc">Créer des grilles responsives et des mises en page complexes avec les Grid Areas.</p>
+
+    <div class="section">
+      <div class="section-title">4.1 — Grille responsive auto-fit</div>
+      <div class="demo-frame">
+        <div class="demo-label">Rendu live — redimensionner la fenêtre pour voir l'adaptation</div>
+        <div class="demo-body">
+          <div class="demo-grid">
+            <div class="demo-grid-card">Carte 1</div>
+            <div class="demo-grid-card">Carte 2</div>
+            <div class="demo-grid-card">Carte 3</div>
+            <div class="demo-grid-card">Carte 4</div>
+            <div class="demo-grid-card">Carte 5</div>
+            <div class="demo-grid-card">Carte 6</div>
+          </div>
+        </div>
+      </div>
+      <div class="code-block"><div class="code-block-lang">CSS — la ligne magique</div><pre><code><span class="sel">.grid-cards</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="val">repeat</span>(<span class="val">auto-fit</span>, <span class="val">minmax</span>(<span class="num">280px</span>, <span class="num">1fr</span>));
+  <span class="cmt">/* auto-fit : autant de colonnes que possible
+     minmax(280px, 1fr) : min 280px, max espace dispo */</span>
+  <span class="prop">gap</span>: <span class="num">20px</span>;
+  <span class="prop">padding</span>: <span class="num">20px</span>;
+}
+
+<span class="sel">.card</span> {
+  <span class="prop">background</span>: <span class="str">#f8f9fa</span>;
+  <span class="prop">border</span>: <span class="num">1px</span> <span class="val">solid</span> <span class="str">#ddd</span>;
+  <span class="prop">border-radius</span>: <span class="num">8px</span>;
+  <span class="prop">padding</span>: <span class="num">20px</span>;
+}</code></pre></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">4.2 — Layout avec Grid Areas</div>
+      <div class="demo-frame">
+        <div class="demo-label">Rendu live — disposition header / sidebar / main / footer</div>
+        <div class="demo-body">
+          <div class="demo-page-layout">
+            <header class="demo-header">Header</header>
+            <nav class="demo-sidebar">Sidebar<br>Navigation</nav>
+            <main class="demo-main">Contenu principal — zone flexible qui occupe l'espace restant.</main>
+            <footer class="demo-footer">Footer</footer>
+          </div>
+        </div>
+      </div>
+      <div class="code-block"><div class="code-block-lang">CSS</div><pre><code><span class="sel">.page-layout</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="num">250px</span> <span class="num">1fr</span>;
+  <span class="prop">grid-template-rows</span>: <span class="val">auto</span> <span class="num">1fr</span> <span class="val">auto</span>;
+  <span class="prop">grid-template-areas</span>:
+    <span class="str">"header  header"</span>
+    <span class="str">"sidebar main"</span>
+    <span class="str">"footer  footer"</span>;
+  <span class="prop">min-height</span>: <span class="num">100vh</span>;
+}
+
+<span class="sel">.header</span>  { <span class="prop">grid-area</span>: <span class="val">header</span>;  }
+<span class="sel">.sidebar</span> { <span class="prop">grid-area</span>: <span class="val">sidebar</span>; }
+<span class="sel">.main</span>    { <span class="prop">grid-area</span>: <span class="val">main</span>;    }
+<span class="sel">.footer</span>  { <span class="prop">grid-area</span>: <span class="val">footer</span>;  }
+
+<span class="cmt">/* Responsive : empiler sur mobile */</span>
+<span class="at">@media</span> (<span class="prop">max-width</span>: <span class="num">768px</span>) {
+  <span class="sel">.page-layout</span> {
+    <span class="prop">grid-template-columns</span>: <span class="num">1fr</span>;
+    <span class="prop">grid-template-areas</span>:
+      <span class="str">"header"</span>
+      <span class="str">"main"</span>
+      <span class="str">"sidebar"</span>
+      <span class="str">"footer"</span>;
+  }
+}</code></pre></div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ══════════════════════════════════════════════
+       EXERCICE 5 — RESPONSIVE / MOBILE FIRST
+  ═══════════════════════════════════════════════ -->
+  <section class="exercise" id="ex5">
+    <div class="exercise-header">
+      <span class="exercise-num">Exercice 05</span>
+      <h2 class="exercise-title">Responsive Design — Mobile First</h2>
+    </div>
+    <p class="exercise-desc">Écrire les styles du plus petit écran vers le plus grand avec <ic>min-width</ic>.</p>
+
+    <div class="code-block"><div class="code-block-lang">CSS complet — mobile first</div><pre><code><span class="cmt">/* ── BASE : mobile (aucune media query) ── */</span>
+<span class="sel">.container</span> {
+  <span class="prop">width</span>: <span class="num">100%</span>;
+  <span class="prop">padding</span>: <span class="num">15px</span>;
+}
+<span class="sel">.nav-menu</span>  { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">flex-direction</span>: <span class="val">column</span>; <span class="prop">gap</span>: <span class="num">5px</span>; }
+<span class="sel">.content</span>   { <span class="prop">display</span>: <span class="val">block</span>; }
+<span class="sel">.sidebar</span>   { <span class="prop">display</span>: <span class="val">none</span>; }
+
+<span class="cmt">/* ── TABLETTE : >= 768px ── */</span>
+<span class="at">@media</span> (<span class="prop">min-width</span>: <span class="num">768px</span>) {
+  <span class="sel">.container</span>  { <span class="prop">max-width</span>: <span class="num">720px</span>; <span class="prop">margin</span>: <span class="num">0</span> <span class="val">auto</span>; }
+  <span class="sel">.nav-menu</span>   { <span class="prop">flex-direction</span>: <span class="val">row</span>; <span class="prop">gap</span>: <span class="num">20px</span>; }
+  <span class="sel">.content</span>    {
+    <span class="prop">display</span>: <span class="val">grid</span>;
+    <span class="prop">grid-template-columns</span>: <span class="num">1fr 1fr</span>;
+    <span class="prop">gap</span>: <span class="num">20px</span>;
+  }
+  <span class="sel">.sidebar</span>    { <span class="prop">display</span>: <span class="val">block</span>; }
+}
+
+<span class="cmt">/* ── DESKTOP : >= 992px ── */</span>
+<span class="at">@media</span> (<span class="prop">min-width</span>: <span class="num">992px</span>) {
+  <span class="sel">.container</span>  { <span class="prop">max-width</span>: <span class="num">960px</span>; }
+  <span class="sel">.content</span>    { <span class="prop">grid-template-columns</span>: <span class="num">1fr 1fr 1fr</span>; }
+}
+
+<span class="cmt">/* ── GRAND ÉCRAN : >= 1200px ── */</span>
+<span class="at">@media</span> (<span class="prop">min-width</span>: <span class="num">1200px</span>) {
+  <span class="sel">.container</span>  { <span class="prop">max-width</span>: <span class="num">1140px</span>; }
+}</code></pre></div>
+    <div class="callout"><strong>Principe Mobile First :</strong> on part de l'état minimal (mobile) et on <em>enrichit</em> progressivement. On utilise <ic>min-width</ic> — jamais <ic>max-width</ic> en mobile first.</div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ══════════════════════════════════════════════
+       EXERCICE 6 — VARIABLES CSS ET THÈMES
+  ═══════════════════════════════════════════════ -->
+  <section class="exercise" id="ex6">
+    <div class="exercise-header">
+      <span class="exercise-num">Exercice 06</span>
+      <h2 class="exercise-title">Variables CSS &amp; Thèmes</h2>
+    </div>
+    <p class="exercise-desc">Créer un système de design tokens pour switcher entre thème clair et sombre.</p>
+
+    <div class="section">
+      <div class="section-title">6.1 — Démonstration interactive</div>
+      <div class="demo-frame">
+        <div class="demo-label">Rendu live — switcher de thème</div>
+        <div class="demo-body">
+          <div class="theme-switcher">
+            <button class="theme-btn-toggle" onclick="setTheme('light')">☀ Clair</button>
+            <button class="theme-btn-toggle" onclick="setTheme('dark')">◑ Sombre</button>
+          </div>
+          <div id="theme-wrapper">
+          <div class="theme-demo-card">
+            <strong style="font-size:.9rem">Carte avec variables CSS</strong>
+            <p style="font-size:.82rem;margin-top:6px;opacity:.75">Ce fond, ce texte et ce bouton utilisent tous des <ic>var(--...)</ic>. Changer le thème modifie les valeurs globalement.</p>
+            <button class="theme-demo-btn">Action</button>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-block"><div class="code-block-lang">CSS</div><pre><code><span class="cmt">/* Thème clair (défaut) */</span>
+<span class="sel">:root</span> {
+  <span class="prop">--bg-color</span>:    <span class="str">#ffffff</span>;
+  <span class="prop">--text-color</span>:  <span class="str">#333333</span>;
+  <span class="prop">--primary</span>:     <span class="str">#007bff</span>;
+  <span class="prop">--secondary</span>:   <span class="str">#6c757d</span>;
+  <span class="prop">--border</span>:      <span class="str">#dee2e6</span>;
+  <span class="prop">--card-bg</span>:     <span class="str">#f8f9fa</span>;
+}
+
+<span class="cmt">/* Thème sombre */</span>
+<span class="sel">[data-theme="dark"]</span> {
+  <span class="prop">--bg-color</span>:    <span class="str">#1a1a1a</span>;
+  <span class="prop">--text-color</span>:  <span class="str">#f0f0f0</span>;
+  <span class="prop">--primary</span>:     <span class="str">#4da3ff</span>;
+  <span class="prop">--secondary</span>:   <span class="str">#adb5bd</span>;
+  <span class="prop">--border</span>:      <span class="str">#444444</span>;
+  <span class="prop">--card-bg</span>:     <span class="str">#2d2d2d</span>;
+}
+
+<span class="cmt">/* Utilisation */</span>
+<span class="sel">body</span> {
+  <span class="prop">background-color</span>: <span class="val">var(--bg-color)</span>;
+  <span class="prop">color</span>:            <span class="val">var(--text-color)</span>;
+  <span class="prop">transition</span>: <span class="prop">background-color</span> <span class="num">.3s</span>, <span class="prop">color</span> <span class="num">.3s</span>;
+}
+<span class="sel">.card</span> {
+  <span class="prop">background</span>: <span class="val">var(--card-bg)</span>;
+  <span class="prop">border</span>:     <span class="num">1px</span> <span class="val">solid</span> <span class="val">var(--border)</span>;
+}</code></pre></div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ══════════════════════════════════════════════
+       EXERCICE 7 — TRANSITIONS ET ANIMATIONS
+  ═══════════════════════════════════════════════ -->
+  <section class="exercise" id="ex7">
+    <div class="exercise-header">
+      <span class="exercise-num">Exercice 07</span>
+      <h2 class="exercise-title">Transitions &amp; Animations</h2>
+    </div>
+    <p class="exercise-desc">Animer les états interactifs et créer des animations CSS avec <ic>@keyframes</ic>.</p>
+
+    <div class="section">
+      <div class="section-title">7.1 — Boutons animés (passer la souris)</div>
+      <div class="demo-frame">
+        <div class="demo-label">Rendu live — hover pour voir les transitions</div>
+        <div class="demo-body">
+          <div class="demo-btn-row">
+            <button class="demo-btn">Bouton principal</button>
+            <button class="demo-btn-rust">Bouton secondaire</button>
+          </div>
+        </div>
+      </div>
+      <div class="code-block"><div class="code-block-lang">CSS</div><pre><code><span class="sel">.btn</span> {
+  <span class="prop">background</span>: <span class="str">#007bff</span>;
+  <span class="prop">color</span>: <span class="val">white</span>;
+  <span class="prop">padding</span>: <span class="num">12px 24px</span>;
+  <span class="prop">border</span>: <span class="val">none</span>;
+  <span class="prop">border-radius</span>: <span class="num">6px</span>;
+  <span class="prop">cursor</span>: <span class="val">pointer</span>;
+  <span class="prop">transition</span>:
+    <span class="prop">background-color</span> <span class="num">.3s</span> <span class="val">ease</span>,
+    <span class="prop">transform</span>        <span class="num">.2s</span> <span class="val">ease</span>,
+    <span class="prop">box-shadow</span>       <span class="num">.3s</span> <span class="val">ease</span>;
+}
+
+<span class="sel">.btn:hover</span> {
+  <span class="prop">background</span>: <span class="str">#0056b3</span>;
+  <span class="prop">transform</span>: <span class="val">translateY(-2px)</span>;
+  <span class="prop">box-shadow</span>: <span class="num">0 4px 12px</span> <span class="val">rgba(0,91,187,.3)</span>;
+}
+
+<span class="sel">.btn:active</span> {
+  <span class="prop">transform</span>: <span class="val">translateY(0)</span>;
+  <span class="prop">box-shadow</span>: <span class="val">none</span>;
+}</code></pre></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">7.2 — Spinners de chargement</div>
+      <div class="demo-frame">
+        <div class="demo-label">Rendu live</div>
+        <div class="demo-body">
+          <div class="demo-spinner-wrap">
+            <div class="demo-spinner"></div>
+            <div class="demo-spinner-sm"></div>
+            <span style="font-size:.8rem;color:var(--ink3);font-family:var(--mono)">Chargement...</span>
+          </div>
+        </div>
+      </div>
+      <div class="code-block"><div class="code-block-lang">CSS</div><pre><code><span class="sel">.spinner</span> {
+  <span class="prop">width</span>:  <span class="num">40px</span>;
+  <span class="prop">height</span>: <span class="num">40px</span>;
+  <span class="prop">border</span>:     <span class="num">4px</span> <span class="val">solid</span> <span class="str">#f3f3f3</span>;
+  <span class="prop">border-top</span>: <span class="num">4px</span> <span class="val">solid</span> <span class="str">#007bff</span>; <span class="cmt">/* un seul côté coloré → effet de rotation */</span>
+  <span class="prop">border-radius</span>: <span class="num">50%</span>;
+  <span class="prop">animation</span>: <span class="val">spin</span> <span class="num">1s</span> <span class="val">linear infinite</span>;
+}
+
+<span class="at">@keyframes</span> <span class="val">spin</span> {
+  <span class="kw">from</span> { <span class="prop">transform</span>: <span class="val">rotate(0deg)</span>;   }
+  <span class="kw">to</span>   { <span class="prop">transform</span>: <span class="val">rotate(360deg)</span>; }
+}</code></pre></div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ══════════════════════════════════════════════
+       EXERCICE 8 — QUIZ DE RÉVISION
+  ═══════════════════════════════════════════════ -->
+  <section class="exercise" id="ex8">
+    <div class="exercise-header">
+      <span class="exercise-num">Exercice 08</span>
+      <h2 class="exercise-title">Quiz de Révision</h2>
+    </div>
+    <p class="exercise-desc">5 questions pour valider les concepts essentiels du TP.</p>
+
+    <div class="quiz-grid">
+      <!-- Q1 -->
+      <div class="quiz-card">
+        <div class="quiz-q">1. Quel sélecteur a la spécificité la plus haute ?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt wrong">a) .header .nav a</div>
+          <div class="quiz-opt correct">b) #header a</div>
+          <div class="quiz-opt wrong">c) header nav a</div>
+          <div class="quiz-opt wrong">d) a.active</div>
+        </div>
+        <div class="quiz-explanation">Score b) = 1-0-1 (ID + élément) vs a) = 0-2-1 — l'ID domine.</div>
+      </div>
+      <!-- Q2 -->
+      <div class="quiz-card">
+        <div class="quiz-q">2. Avec <ic>border-box</ic>, width:200px + padding:20px → largeur totale ?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt wrong">a) 240px</div>
+          <div class="quiz-opt correct">b) 200px</div>
+          <div class="quiz-opt wrong">c) 220px</div>
+          <div class="quiz-opt wrong">d) 160px</div>
+        </div>
+        <div class="quiz-explanation">border-box inclut padding et border dans la valeur de width.</div>
+      </div>
+      <!-- Q3 -->
+      <div class="quiz-card">
+        <div class="quiz-q">3. Centrer verticalement ET horizontalement avec Flexbox ?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt wrong">a) justify-content: center seul</div>
+          <div class="quiz-opt wrong">b) align-items: center seul</div>
+          <div class="quiz-opt correct">c) justify-content + align-items: center</div>
+          <div class="quiz-opt wrong">d) text-align: center</div>
+        </div>
+        <div class="quiz-explanation">justify-content agit sur l'axe principal, align-items sur l'axe secondaire.</div>
+      </div>
+      <!-- Q4 -->
+      <div class="quiz-card">
+        <div class="quiz-q">4. Que signifie <ic>1fr</ic> en CSS Grid ?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt wrong">a) 1 pixel</div>
+          <div class="quiz-opt correct">b) 1 fraction de l'espace disponible</div>
+          <div class="quiz-opt wrong">c) 1 pourcentage</div>
+          <div class="quiz-opt wrong">d) 1 rem</div>
+        </div>
+        <div class="quiz-explanation">fr = "fractional unit" — l'espace est divisé en parts égales entre les colonnes.</div>
+      </div>
+      <!-- Q5 -->
+      <div class="quiz-card" style="grid-column: 1 / -1">
+        <div class="quiz-q">5. L'approche "Mobile First" utilise quelle règle dans les media queries ?</div>
+        <div class="quiz-options" style="flex-direction:row;flex-wrap:wrap;gap:10px">
+          <div class="quiz-opt wrong">a) max-width</div>
+          <div class="quiz-opt correct">b) min-width</div>
+          <div class="quiz-opt wrong">c) device-width</div>
+          <div class="quiz-opt wrong">d) orientation</div>
+        </div>
+        <div class="quiz-explanation">On part du plus petit vers le plus grand → min-width ajoute des styles quand l'écran s'agrandit.</div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer class="page-footer">
+  TP CSS3 — ENSET Mohammedia &nbsp;·&nbsp; <span>Abdelaziz DAAIF</span> &nbsp;·&nbsp; Technologies &amp; Développement Web
+</footer>
+
+<script>
+  /* Theme switcher demo */
+  function setTheme(t) {
+    document.getElementById('theme-wrapper').setAttribute('data-theme', t);
+  }
+
+  /* Scroll reveal */
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.exercise').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
